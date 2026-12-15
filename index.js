@@ -325,7 +325,7 @@ app.get("/produccion/calendarioLineasProduccion", async (req, res) => {
 
 // Elimina todas las previsiones (misma lógica que usa el endpoint /delete)
 async function deleteAllArticulosSustitutos(pool) {
-  await pool.request().query("DELETE FROM pers_articulos_sustitutos;");
+  await pool.request().query("DELETE FROM pers_articulos_sustitutos where erp = 0;");
 }
 
 // Elimina todas las previsiones (misma lógica que usa el endpoint /delete)
