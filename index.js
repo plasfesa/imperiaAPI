@@ -355,12 +355,13 @@ async function insertArticulosSustitutos(pool, articulosSustitutos) {
     request.input("fechaSustitucion", sql.DateTime, FechaSustitucion ?? new Date());
 
     const query = `
-      INSERT INTO pers_articulos_sustitutos (idArticuloAntiguo, idArticuloNuevo, multiplicador, fechaSustitucion)
+      INSERT INTO pers_articulos_sustitutos (idArticuloAntiguo, idArticuloNuevo, multiplicador, fechaSustitucion, erp)
       VALUES (
         @idArticuloAntiguo,
         @idArticuloNuevo,
         @multiplicador,
-        @fechaSustitucion
+        @fechaSustitucion,
+        0
       );
     `;
 
